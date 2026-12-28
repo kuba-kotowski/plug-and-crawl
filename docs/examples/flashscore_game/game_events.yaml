@@ -1,0 +1,36 @@
+info:
+  name: events
+  description: Finished game events
+  updated_at: 2027-01-01
+  version: "2.0"
+  example_urls:
+    - https://www.flashscore.com/match/football/bournemouth-OtpNdwrc/tottenham-UDg08Ohm/?mid=fP7eE3r1
+
+setup:
+  - action: wait
+    kwargs: { timeout: 2000 }
+
+fields:
+  - name: periods
+    options: { multiple: true, flat: true, add_index: false }
+    find: { css: ".smv__period-list" }
+    read:
+      kind: fields
+      fields:
+        - name: period
+          read: { attribute: "aria-label" }
+          parse: to_str
+        - name: events
+          options: { multiple: true, flat: true }
+          find: { css: "> li" }
+          read:
+            fields:
+              - name: side
+                read: { attribute: "class" }
+                parse: class_to_side_name
+              - name: time
+                find: { css: ".smv__timeBox" }
+                read: { attribute: "aria-label" }
+              - name: player
+                find: { css: ".smv__playerName" }
+                read: { kind: "text" }

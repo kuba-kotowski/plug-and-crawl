@@ -1,0 +1,75 @@
+# Reference of the template structure. Unknown keys are rejected when the template is loaded.
+
+info:
+  name: template_structure # required, key of the pipeline's data in the output, unique
+  description: All supported options
+  version: "2.0" # must be a string
+  updated_at: 2024-06-05
+  example_urls: # pages used by `plugandcrawl test`, ignored when scraping
+    - https://example.com/product/1
+    - https://example.com/product/2
+
+# Steps run before scraping: any method of DefaultPage (or your subclass) or playwright's Page
+setup:
+  - action: click
+    kwargs: { selector: "#accept-cookies", required: false } # by default a missing element is an error
+  - action: wait
+    kwargs: { timeout: 1000 }
+
+fields:
+  # Every field: name (unique within its level), options (optional), find, read, parse (optional)
+  - name: title
+    options:
+      nth: 0 # which match to use, only when multiple is false
+      required: true # raise an error if not found, can't be combined with default
+    find: { css: "h1" }
+    read: { kind: text }
+    parse: to_str # to_str, to_int, to_float, to_bool, to_date, to_datetime, to_json, regex, single_line, replace, add_prefix, add_suffix or own method of the parser class
+
+  - name: price
+    options: { default: 0 } # default is used if not found
+    find: { xpath: "//span[@class='price']" }
+    read: { kind: text }
+    parse: to_float
+
+  - name: updated_at
+    find: { css: ".updated" }
+    read: { kind: text }
+    parse: { to_date: "%d.%m.%Y" } # with an argument, or named ones: { to_date: { formats: ["%d.%m.%Y", "%Y-%m-%d"] } }
+
+  - name: rating
+    find: { css: ".rating" }
+    read: { attribute: "data-rating" }
+    parse: [to_str, to_float] # one after another, stops at null
+
+  - name: description
+    find: { css: ".description" }
+    read: { kind: html } # inner HTML
+
+  - name: images
+    options: { multiple: true } # all matches as a list of values
+    find: { css: "img" }
+    read: { attribute: "src" } # kind: attribute
+
+  - name: source
+    read: { value: "my-shop" } # kind: constant, own value
+
+  - name: offer
+    find: { frame: "iframe#offer", css: ".offer" } # element inside an iframe, works with xpath too
+    read: { kind: text }
+
+  # Block of fields. See flat_list.md for flat, add_index & add_source
+  - name: reviews
+    options:
+      multiple: true
+      flat: true # one output row per element, requires multiple and nested fields
+      add_index: true # add _idx_reviews column
+      add_source: null # add _source column: true, false or null (only if there are more flat siblings)
+    find: { css: ".review" }
+    read: # kind: fields
+      fields:
+        - name: review_id
+          read: { attribute: "id" } # no find: read from the .review element itself
+        - name: author
+          find: { css: ".author" } # relative to the .review element
+          read: { kind: text }

@@ -4,15 +4,26 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "plugandcrawl"
-version = "0.2.0"
-description = "A custom solution to setup scraping tasks fast and easy."
+version = "2.0.0"
+requires-python = ">=3.11"
+description = "A custom framework to set up scraping fast and easy."
 readme = "README.md"
 authors = [
     { name = "Jakub Kotowski", email = "jakub.kotowski97@gmail.com" }
 ]
 dependencies = [
     "playwright",
-    "playwright-stealth",
-    "asyncio-pool",
-    "python-dotenv"
+    "PyYAML",
+    "pydantic>=2.10,<3",
 ]
+
+[project.scripts]
+plugandcrawl = "plugandcrawl.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

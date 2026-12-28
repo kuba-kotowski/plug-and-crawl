@@ -1,0 +1,33 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Validate template",
+            "detail": "Check the template's structure, without a browser",
+            "type": "shell",
+            "command": "uv run plugandcrawl validate \"${input:template}\" ${input:options}",
+            "problemMatcher": []
+        },
+        {
+            "label": "Test template on example_urls",
+            "detail": "Scrape example_urls from the template and show what each field matched",
+            "type": "shell",
+            "command": "uv run plugandcrawl test \"${input:template}\" ${input:options}",
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "template",
+            "type": "promptString",
+            "description": "Path to the template, relative to the workspace",
+            "default": "docs/template_structure.yaml"
+        },
+        {
+            "id": "options",
+            "type": "promptString",
+            "description": "Optional: --parser module:Class, --page module:Class (test only: --headed)",
+            "default": ""
+        }
+    ]
+}

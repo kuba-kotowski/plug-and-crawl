@@ -130,3 +130,6 @@ dmypy.json
 
 
 /private
+
+# macOS
+.DS_Store

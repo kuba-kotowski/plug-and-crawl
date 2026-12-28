@@ -1,0 +1,36 @@
+info:
+  name: similar_products
+  description: Example configuration for Amazon similar products
+  updated_at: 2027-01-01
+  version: "2.0"
+
+setup:
+  - action: solve_amazon_captcha # custom method of AmazonPage in run.py
+  
+  - action: click
+    kwargs: { selector: "#redir-stay-at-www", required: false }
+
+  - action: scroll
+    kwargs: { x: 0, y: 1000 }
+  
+  - action: wait # default 1s
+
+fields:
+  - name: similar_products
+    options: { flat: true, multiple: true }
+    find: { css: ".p13n-sc-desktop-section li[aria-hidden=false]" }
+    read:
+      fields:
+        - name: product_name
+          find: { css: ".a-link-normal.aok-block:not([aria-hidden=true])" }
+          read: { kind: "text" }
+        
+        - name: url
+          find: { css: ".a-link-normal.aok-block:not([aria-hidden=true])" }
+          read: { attribute: "href" }
+          parse: [ add_prefix: "https://www.amazon.com" ]
+        
+        - name: price
+          find: { css: ".a-price" }
+          read: { kind: "text" }
+          parse: "to_float"

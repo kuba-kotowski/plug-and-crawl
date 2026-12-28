@@ -1,0 +1,65 @@
+info:
+  name: details
+  description: Finished game details
+  updated_at: 2027-01-01
+  version: "2.0"
+  example_urls:
+    - https://www.flashscore.com/match/football/bournemouth-OtpNdwrc/tottenham-UDg08Ohm/?mid=fP7eE3r1
+
+fields:
+  - name: datetime
+    options: { required: true }
+    find: { css: ".duelParticipant__startTime" }
+    read: { kind: text }
+    parse: to_str
+
+  - name: round
+    find: { css: ".detail__breadcrumbs li[class^='wcl-breadcrumbItem']:last-of-type span" }
+    read: { kind: text }
+    parse: to_str
+
+  - name: home
+    options: { required: true }
+    find: { css: ".duelParticipant__home a.participant__participantName" }
+    read: { kind: text }
+    parse: to_str
+
+  - name: home_url
+    options: { required: true }
+    find: { css: ".duelParticipant__home a.participant__participantName" }
+    read: { attribute: "href" }
+    parse: to_str
+
+  - name: away
+    options: { required: true }
+    find: { css: ".duelParticipant__away a.participant__participantName" }
+    read: { kind: text }
+    parse: to_str
+
+  - name: away_url
+    options: { required: true }
+    find: { css: ".duelParticipant__away a.participant__participantName" }
+    read: { attribute: "href" }
+    parse: to_str
+
+  - name: goals_home
+    options: { required: true }
+    find: { css: ".duelParticipant__score .detailScore__wrapper span:nth-child(1)" }
+    read: { kind: text }
+    parse: to_int
+
+  - name: goals_away
+    options: { required: true }
+    find: { css: ".duelParticipant__score .detailScore__wrapper span:nth-child(3)" }
+    read: { kind: text }
+    parse: to_int
+
+  - name: fulltime
+    find: { css: ".detailScore__fullTime" }
+    read: { kind: text }
+    parse: to_str
+
+  - name: details
+    find: { css: ".detailScore__status" }
+    read: { kind: text }
+    parse: to_str

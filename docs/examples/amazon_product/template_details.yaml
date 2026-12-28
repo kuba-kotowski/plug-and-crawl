@@ -1,0 +1,27 @@
+info:
+  name: product_details
+  description: Example configuration for Amazon product details
+  updated_at: 2027-01-01
+  version: "2.0"
+
+setup:
+  - action: solve_amazon_captcha # custom method of AmazonPage in run.py
+
+  - action: click
+    kwargs: { selector: "#redir-stay-at-www", required: false }
+
+fields:
+  - name: title
+    options: { required: true }
+    find: { css: "#productTitle" }
+    read: { kind: text }
+    
+  - name: rating
+    find: { css: ".mvt-cm-cr-review-stars-mini-popover .a-size-small" }
+    read: { kind: text }
+    parse: to_float
+
+  - name: reviews
+    find: { css: "#acrCustomerReviewText" }
+    read: { kind: text }
+    parse: [ replace: { old: ",", new: "" }, to_int ]
