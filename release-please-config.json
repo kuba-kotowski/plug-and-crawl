@@ -1,0 +1,16 @@
+{
+    "include-component-in-tag": false,
+    "packages": {
+        ".": {
+            "release-type": "python",
+            "package-name": "plugandcrawl",
+            "extra-files": [
+                {
+                    "type": "toml",
+                    "path": "uv.lock",
+                    "jsonpath": "$.package[?(@.name.value=='plugandcrawl')].version"
+                }
+            ]
+        }
+    }
+}
