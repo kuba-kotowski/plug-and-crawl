@@ -1,0 +1,37 @@
+info:
+  name: statistics
+  description: Finished game statistics
+  updated_at: 2027-01-01
+  version: "2.0"
+  example_urls:
+    - https://www.flashscore.com/match/football/bournemouth-OtpNdwrc/tottenham-UDg08Ohm/?mid=fP7eE3r1
+
+setup:
+  - action: click
+    kwargs: { selector: "a[data-analytics-alias=match-statistics]" }
+  - action: wait
+    kwargs: { timeout: 1000 }
+
+fields:
+  - name: stats
+    options:
+      multiple: true
+      flat: true
+      add_index: false
+    find: { css: "div[data-testid=wcl-statistics]" }
+    read:
+      fields:
+        - name: stat_name
+          find: { css: "[class*=wcl-labelRow] [class*=wcl-label]" }
+          read: { kind: text }
+          parse: to_str
+
+        - name: value_home
+          find: { css: "[class*=wcl-labelRow] [class*=wcl-value]" }
+          read: { kind: text }
+          parse: to_str
+
+        - name: value_away
+          find: { css: "[class*=wcl-labelRow] [class*=wcl-awayValue]" }
+          read: { kind: text }
+          parse: to_str
