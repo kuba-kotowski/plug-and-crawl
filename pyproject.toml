@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "plugandcrawl"
-version = "1.0.0"
+version = "2.0.0"
 requires-python = ">=3.11"
 description = "A custom framework to set up scraping fast and easy."
 readme = "README.md"
